@@ -1,0 +1,39 @@
+{
+  "name": "lobby-downloader-app",
+  "version": "1.0.0",
+  "description": "Lobby Studio Downloader",
+  "main": "main.js",
+  "author": "Lobby Studio",
+  "license": "ISC",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "build": {
+    "appId": "com.lobby.downloader",
+    "productName": "Lobby Downloader",
+    "asar": false,
+    "win": {
+      "icon": "icon.ico",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": true,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true
+    },
+    "extraFiles": [
+      "yt-dlp.exe",
+      "ffmpeg.exe",
+      "icon.ico"
+    ],
+    "directories": {
+      "output": "dist"
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^26.8.1"
+  }
+}
